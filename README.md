@@ -1,11 +1,11 @@
 # Prespire — Acute Respiratory Infection (IRA) Forecasting for Île-de-France
 
-Welcome to Prespire ! This is a collection of models I'm building to try and forecast respiratory infections, using GP consultations as the proxy metric because testing in 2026 is fairly sparse (compared to the COVID days anyway) and this highlights the incidence of serious infections.
-I'm doing this because I think it's a useful (and interesting) field of research I didn't know much about, and I might use it for some future class work. 
+Welcome to Prespire! This is a collection of models I'm building to try and forecast respiratory infections across all 13 metropolitan French regions (with Île-de-France as the primary focus), using GP consultations as the proxy metric because testing in 2026 is fairly sparse (compared to the COVID days anyway) and this highlights the incidence of serious infections.
+I'm doing this because I think it's a useful (and interesting) field of research I didn't know much about, and I might use it for some future class work.
 
 **Operating rule:** After a weekly Sentinelles release during week `W` describing observed week `W-1`, Prespire forecasts the next complete Monday–Sunday week `W+1` (`step_ahead = 2`).
 
-> **Retrospective evaluation notice:** Historical surveillance data downloaded after consolidation include reporting revisions. All historical backtests below are **retrospective evaluations on revised data**, I chose to use the best data available now over what was available at the time of the target. Append-only release archiving (`data/sentinelles.sqlite3`) and append-only forecast archiving (`data/forecasts.sqlite3`) preserve immutable snapshots for prospective evaluation as future releases arrive.
+> **Retrospective evaluation notice:** Historical surveillance data downloaded after consolidation include reporting revisions. Because past weekly vintages are not published retroactively, all historical backtests below are **retrospective evaluations on revised data** (using the best consolidated data available now rather than what was known at the time). Append-only release archiving (`data/sentinelles.sqlite3`) and append-only forecast archiving (`data/forecasts.sqlite3`) preserve immutable snapshots for prospective evaluation as future releases arrive.
 
 ## Quick start 
 
@@ -21,11 +21,14 @@ python3 scripts/run_pipeline.py
 
 # 2. Regenerate Seaborn error curves (optional)
 python3 scripts/build_figures.py
+
+# 3. Run the unit test suite (37 tests)
+python3 -m unittest discover -s tests -v
 ```
 
-Open [dashboard.html](dashboard.html) directly to inspect the static Île-de-France forecast outlook in an neat little dashboard ! Or you could check it out on [my portfolio](https://damiengeorges.fr/prespire).
+Open [dashboard.html](dashboard.html) directly to inspect the static Île-de-France forecast outlook in a neat little dashboard! Or you could check it out on [my portfolio](https://damiengeorges.fr/prespire).
 
-If you want poll Sentinelles, Odissé SurSaUD (SOS Médecins), and Open-Meteo for new weekly releases before running the pipeline:
+If you want to poll Sentinelles, Odissé SurSaUD (SOS Médecins), and Open-Meteo for new weekly releases before running the pipeline:
 
 ```sh
 python3 scripts/run_pipeline.py --refresh
@@ -55,10 +58,11 @@ prespire/
 ├── model.py
 ├── README.md
 ├── requirements.txt
-└── scripts
-    ├── build_figures.py
-    ├── dashboard_build.py
-    └── run_pipeline.py
+├── scripts
+│   ├── build_figures.py
+│   ├── dashboard_build.py
+│   └── run_pipeline.py
+└── tests
 ```
 
 ## Data sources & methodological safeguards
@@ -70,7 +74,7 @@ prespire/
   - Regional weather (`data/weather.sqlite3`): `lag0` weekly mean temperature (°C) and absolute humidity (g/m³).
   - French school holidays (`intake/french_holidays.py`): known-future Zones A/B/C `target_week` holiday fraction and break indicators (Christmas, Winter, Toussaint, Summer).
 - **Chronological splits:** Expanding-window season folds (`season_2023_2024` and `season_2024_2025` for validation; `season_2025_2026_holdout` untouched until final scoring) with strict horizon purging (`13` boundary rows removed per fold).
-- **Uncertainty terminology:** Sentinelles bounds are **empirical confidence intervals (CI)** around estimated historical incidence. Model bands are **80% forecast intervals** calibrated from validation-fold `log1p` residuals; observed holdout coverage is reported empirically, **not as a guarantee**. Those bounds grow larger ∝ with the rise of consultations, to account for the greater variance of those situations
+- **Uncertainty terminology:** Sentinelles bounds are **empirical confidence intervals (CI)** around estimated historical incidence. Model bands are **80% forecast intervals** calibrated from validation-fold `log1p` residuals; observed holdout coverage is reported empirically, **not as a guarantee**. Those bounds grow proportionally with consultation volume (since residuals are calibrated in `log1p` space), capturing the higher variance during surges.
 - **Append-only forecast archive:** [model.py](model.py) writes forecasts into `data/forecasts.sqlite3` via `INSERT OR IGNORE` on `UNIQUE(fold_name, model_name, model_version, region_code, issue_week, target_week, source_release)`. Re-runs are idempotent and model upgrades (`--model-version`) coexist cleanly without overwriting prior live forecasts.
 
 ## Verified results
@@ -102,7 +106,7 @@ Mean absolute error (MAE) in consultations per 100,000 inhabitants — **lower i
 | Tiny MLP (`16`, `α = 15.0`) | `v1.0` (manual grid) | 34.65 | -28.4% | 22.15 | 32.80 | 58.51 | 77.4% / 90.2% | 131.2 |
 | **Tiny MLP (`16`, `α = 28.3`) — Flagship** | **`v1.1` (val HPO)** | **34.12** | **-29.5%** | **22.06** | **34.79** | **56.71** | **77.7% / 92.2%** | **124.9** |
 
-Moving from the `v1.0` manual grid cap (`α = 15.0`) to the validation-only hyper-parameter optimum for average MAE (`α = 28.3`) lowered all-region holdout MAE (`34.65 → 34.12`), high-incidence peak MAE (`58.51 → 56.71`), and mean 80% interval width (`131.2 → 124.9`) while raising coverage (`77.4% → 77.7%` all, `90.2% → 92.2%` IDF), with a modest trade-off on rising weeks (`32.80 → 34.79`, still beating Ridge by `3.45` MAE and Persistence by `-35.4%`). Both `v1.0` and `v1.1` are kept warm in `data/forecasts.sqlite3`.
+Moving from the `v1.0` manual grid cap (`α = 15.0`) to the validation-only hyper-parameter optimum for average MAE (`α = 28.3`) lowered all-region holdout MAE (`34.65 → 34.12`), high-incidence peak MAE (`58.51 → 56.71`), and mean 80% interval width (`131.2 → 124.9`) while raising coverage (`77.4% → 77.7%` all, `90.2% → 92.2%` IDF), with a modest trade-off on rising weeks (`32.80 → 34.79`, still beating Ridge by `3.45` MAE and Persistence by `-35.4%`). Both `v1.0` and `v1.1` are archived side by side in `data/forecasts.sqlite3`.
 
 ## Flagship model: how the Tiny MLP works
 
@@ -116,4 +120,4 @@ While Tiny MLP and Ridge are close in Île-de-France average error (`22.06` vs `
 
 ![Prespire Tiny MLP Error Curves](figures/mlp_error_curve.png)
 
-**AI disclosure** : while design decisions were made by me, a moderately caffeinated human, Google DeepMind's *Gemini 4 Neon* model provided significant coding and documentation assistance. It's pretty good at it, too.
+**AI disclosure:** while design decisions were made by me, a moderately caffeinated human, Google DeepMind's *Gemini 4 Neon* model provided significant coding and documentation assistance. It's pretty good at it, too.
