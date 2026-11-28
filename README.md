@@ -21,12 +21,9 @@ python3 scripts/run_pipeline.py
 
 # 2. Regenerate Seaborn error curves (optional)
 python3 scripts/build_figures.py
-
-# 3. Run the unit test suite (37 tests)
-python3 -m unittest discover -s tests -v
 ```
 
-Open [dashboard.html](dashboard.html) directly to inspect the static Île-de-France forecast outlook in an neat little dashboard ! Also live on damiengeorges.fr/prespire.
+Open [dashboard.html](dashboard.html) directly to inspect the static Île-de-France forecast outlook in an neat little dashboard ! Or you could check it out on [my portfolio](damiengeorges.fr/prespire)
 
 If you want poll Sentinelles, Odissé SurSaUD (SOS Médecins), and Open-Meteo for new weekly releases before running the pipeline:
 
@@ -119,4 +116,4 @@ While Tiny MLP and Ridge are close in Île-de-France average error (`22.06` vs `
 
 ![Prespire Tiny MLP Error Curves](figures/mlp_error_curve.png)
 
-AI disclosure : while design decisions were made by me, a moderately caffeinated human, Google DeepMind's *Gemini 4 Neon* model provided significant coding assistance.
+**AI disclosure** : while design decisions were made by me, a moderately caffeinated human, Google DeepMind's *Gemini 4 Neon* model provided significant coding and documentation assistance. It's pretty good at it, too.
