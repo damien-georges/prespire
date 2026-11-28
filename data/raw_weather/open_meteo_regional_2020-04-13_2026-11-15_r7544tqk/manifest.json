@@ -1,0 +1,295 @@
+{
+  "source": "open_meteo_regional",
+  "publication_version": "2020-04-13_2026-11-15",
+  "coverage_start": "2020-04-13",
+  "coverage_end": "2026-11-15",
+  "retrieved_at": "2026-11-20T09:27:25.991775+00:00",
+  "regions": {
+    "11": {
+      "name": "Île-de-France (Paris)",
+      "lat": 48.8566,
+      "lon": 2.3522,
+      "pop_m": 12.4
+    },
+    "24": {
+      "name": "Centre-Val de Loire (Orléans)",
+      "lat": 47.9029,
+      "lon": 1.9093,
+      "pop_m": 2.58
+    },
+    "27": {
+      "name": "Bourgogne-Franche-Comté (Dijon)",
+      "lat": 47.322,
+      "lon": 5.0415,
+      "pop_m": 2.8
+    },
+    "28": {
+      "name": "Normandie (Rouen)",
+      "lat": 49.4432,
+      "lon": 1.0999,
+      "pop_m": 3.33
+    },
+    "32": {
+      "name": "Hauts-de-France (Lille)",
+      "lat": 50.6292,
+      "lon": 3.0573,
+      "pop_m": 5.99
+    },
+    "44": {
+      "name": "Grand Est (Strasbourg)",
+      "lat": 48.5734,
+      "lon": 7.7521,
+      "pop_m": 5.56
+    },
+    "52": {
+      "name": "Pays de la Loire (Nantes)",
+      "lat": 47.2184,
+      "lon": -1.5536,
+      "pop_m": 3.9
+    },
+    "53": {
+      "name": "Bretagne (Rennes)",
+      "lat": 48.1173,
+      "lon": -1.6778,
+      "pop_m": 3.43
+    },
+    "75": {
+      "name": "Nouvelle-Aquitaine (Bordeaux)",
+      "lat": 44.8378,
+      "lon": -0.5792,
+      "pop_m": 6.11
+    },
+    "76": {
+      "name": "Occitanie (Toulouse)",
+      "lat": 43.6047,
+      "lon": 1.4442,
+      "pop_m": 6.08
+    },
+    "84": {
+      "name": "Auvergne-Rhône-Alpes (Lyon)",
+      "lat": 45.764,
+      "lon": 4.8357,
+      "pop_m": 8.16
+    },
+    "93": {
+      "name": "PACA (Marseille)",
+      "lat": 43.2965,
+      "lon": 5.3698,
+      "pop_m": 5.17
+    },
+    "94": {
+      "name": "Corse (Ajaccio)",
+      "lat": 41.9192,
+      "lon": 8.7386,
+      "pop_m": 0.35
+    }
+  },
+  "files": [
+    {
+      "file": "archive_11.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.8566&longitude=2.3522&start_date=2020-04-13&end_date=2026-11-15&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Crelative_humidity_2m_mean%2Cdew_point_2m_mean%2Cprecipitation_sum&timezone=UTC",
+      "sha256": "bb31a54f7d38e0d80b1fc4af1251a20c9d69c294d536cb2299bfded322cee9b5",
+      "retrieved_at": "2026-11-20T09:27:26.766775+00:00",
+      "response_headers": {
+        "Date": "Fri, 20 Nov 2026 09:27:26 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "close",
+        "X-RateLimit-Cost": "103.200005",
+        "X-RateLimit-Limit": "600.0",
+        "X-RateLimit-Remaining": "496.8",
+        "X-RateLimit-Reset": "1795166857",
+        "X-RateLimit-Window": "60"
+      }
+    },
+    {
+      "file": "archive_24.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.9029&longitude=1.9093&start_date=2020-04-13&end_date=2026-11-15&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Crelative_humidity_2m_mean%2Cdew_point_2m_mean%2Cprecipitation_sum&timezone=UTC",
+      "sha256": "d899ed81eb66b69070f36d40ce7a7c6c0bd49a91e3b0ea2488c7bb0728698900",
+      "retrieved_at": "2026-11-20T09:27:27.462239+00:00",
+      "response_headers": {
+        "Date": "Fri, 20 Nov 2026 09:27:27 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "close",
+        "X-RateLimit-Cost": "103.200005",
+        "X-RateLimit-Limit": "600.0",
+        "X-RateLimit-Remaining": "393.59998",
+        "X-RateLimit-Reset": "1795166857",
+        "X-RateLimit-Window": "60"
+      }
+    },
+    {
+      "file": "archive_27.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.3220&longitude=5.0415&start_date=2020-04-13&end_date=2026-11-15&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Crelative_humidity_2m_mean%2Cdew_point_2m_mean%2Cprecipitation_sum&timezone=UTC",
+      "sha256": "a6a3a7487eed02de75f1113240d42c0ffb465e94c6a843ba5289fd087c755a20",
+      "retrieved_at": "2026-11-20T09:27:28.272245+00:00",
+      "response_headers": {
+        "Date": "Fri, 20 Nov 2026 09:27:28 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "close",
+        "X-RateLimit-Cost": "103.200005",
+        "X-RateLimit-Limit": "600.0",
+        "X-RateLimit-Remaining": "290.4",
+        "X-RateLimit-Reset": "1795166857",
+        "X-RateLimit-Window": "60"
+      }
+    },
+    {
+      "file": "archive_28.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=49.4432&longitude=1.0999&start_date=2020-04-13&end_date=2026-11-15&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Crelative_humidity_2m_mean%2Cdew_point_2m_mean%2Cprecipitation_sum&timezone=UTC",
+      "sha256": "673932299421db4d074ca0521f64b5b3cbb8e367cd17bbccb8afde931c605895",
+      "retrieved_at": "2026-11-20T09:27:28.806472+00:00",
+      "response_headers": {
+        "Date": "Fri, 20 Nov 2026 09:27:28 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "close",
+        "X-RateLimit-Cost": "103.200005",
+        "X-RateLimit-Limit": "600.0",
+        "X-RateLimit-Remaining": "187.19998",
+        "X-RateLimit-Reset": "1795166857",
+        "X-RateLimit-Window": "60"
+      }
+    },
+    {
+      "file": "archive_32.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.6292&longitude=3.0573&start_date=2020-04-13&end_date=2026-11-15&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Crelative_humidity_2m_mean%2Cdew_point_2m_mean%2Cprecipitation_sum&timezone=UTC",
+      "sha256": "b4c228e91070ce92c66bf392e8aea9829324152f1a668d03e9865daf06c593ab",
+      "retrieved_at": "2026-11-20T09:27:29.348889+00:00",
+      "response_headers": {
+        "Date": "Fri, 20 Nov 2026 09:27:29 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "close",
+        "X-RateLimit-Cost": "103.200005",
+        "X-RateLimit-Limit": "600.0",
+        "X-RateLimit-Remaining": "84.0",
+        "X-RateLimit-Reset": "1795166857",
+        "X-RateLimit-Window": "60"
+      }
+    },
+    {
+      "file": "archive_44.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.5734&longitude=7.7521&start_date=2020-04-13&end_date=2026-11-15&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Crelative_humidity_2m_mean%2Cdew_point_2m_mean%2Cprecipitation_sum&timezone=UTC",
+      "sha256": "5b933a1595b022eaa65a6c0e2c2c7ff4111ac86fb901f6d474b8dda1e1abc742",
+      "retrieved_at": "2026-11-20T09:27:29.907746+00:00",
+      "response_headers": {
+        "Date": "Fri, 20 Nov 2026 09:27:29 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "close",
+        "X-RateLimit-Cost": "103.200005",
+        "X-RateLimit-Limit": "600.0",
+        "X-RateLimit-Remaining": "0.0",
+        "X-RateLimit-Reset": "1795166857",
+        "X-RateLimit-Window": "60"
+      }
+    },
+    {
+      "file": "archive_52.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.2184&longitude=-1.5536&start_date=2020-04-13&end_date=2026-11-15&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Crelative_humidity_2m_mean%2Cdew_point_2m_mean%2Cprecipitation_sum&timezone=UTC",
+      "sha256": "7e7f3f38f5c78cd4baba00aaf7381126a2ef06aeff264a69c0bf3945751ae379",
+      "retrieved_at": "2026-11-20T09:27:45.336137+00:00",
+      "response_headers": {
+        "Date": "Fri, 20 Nov 2026 09:27:45 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "close",
+        "X-RateLimit-Cost": "103.200005",
+        "X-RateLimit-Limit": "600.0",
+        "X-RateLimit-Remaining": "496.8",
+        "X-RateLimit-Reset": "1795166917",
+        "X-RateLimit-Window": "60"
+      }
+    },
+    {
+      "file": "archive_53.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.1173&longitude=-1.6778&start_date=2020-04-13&end_date=2026-11-15&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Crelative_humidity_2m_mean%2Cdew_point_2m_mean%2Cprecipitation_sum&timezone=UTC",
+      "sha256": "5310415ee1859eacafe57e7021a474ddbeea5ef82f3f5f2ba7faab375b84942d",
+      "retrieved_at": "2026-11-20T09:27:45.807982+00:00",
+      "response_headers": {
+        "Date": "Fri, 20 Nov 2026 09:27:45 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "close",
+        "X-RateLimit-Cost": "103.200005",
+        "X-RateLimit-Limit": "600.0",
+        "X-RateLimit-Remaining": "393.59998",
+        "X-RateLimit-Reset": "1795166917",
+        "X-RateLimit-Window": "60"
+      }
+    },
+    {
+      "file": "archive_75.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=44.8378&longitude=-0.5792&start_date=2020-04-13&end_date=2026-11-15&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Crelative_humidity_2m_mean%2Cdew_point_2m_mean%2Cprecipitation_sum&timezone=UTC",
+      "sha256": "599871723061279c1b2c7afe4a52f24c0e9111bef0facdba57fd2db306394420",
+      "retrieved_at": "2026-11-20T09:27:46.669531+00:00",
+      "response_headers": {
+        "Date": "Fri, 20 Nov 2026 09:27:46 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "close",
+        "X-RateLimit-Cost": "103.200005",
+        "X-RateLimit-Limit": "600.0",
+        "X-RateLimit-Remaining": "290.4",
+        "X-RateLimit-Reset": "1795166917",
+        "X-RateLimit-Window": "60"
+      }
+    },
+    {
+      "file": "archive_76.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=43.6047&longitude=1.4442&start_date=2020-04-13&end_date=2026-11-15&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Crelative_humidity_2m_mean%2Cdew_point_2m_mean%2Cprecipitation_sum&timezone=UTC",
+      "sha256": "7197a3e522d0c81398295c8ca4d7e5efe0bbeacb6a01869cd54cb19fe53b707b",
+      "retrieved_at": "2026-11-20T09:27:47.201370+00:00",
+      "response_headers": {
+        "Date": "Fri, 20 Nov 2026 09:27:47 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "close",
+        "X-RateLimit-Cost": "103.200005",
+        "X-RateLimit-Limit": "600.0",
+        "X-RateLimit-Remaining": "187.19998",
+        "X-RateLimit-Reset": "1795166917",
+        "X-RateLimit-Window": "60"
+      }
+    },
+    {
+      "file": "archive_84.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=45.7640&longitude=4.8357&start_date=2020-04-13&end_date=2026-11-15&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Crelative_humidity_2m_mean%2Cdew_point_2m_mean%2Cprecipitation_sum&timezone=UTC",
+      "sha256": "aa0d0ba7a2b159f272a72cb31f6a5ac1692457b833fe32004d04a54410dbaa2a",
+      "retrieved_at": "2026-11-20T09:27:47.713059+00:00",
+      "response_headers": {
+        "Date": "Fri, 20 Nov 2026 09:27:47 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "close",
+        "X-RateLimit-Cost": "103.200005",
+        "X-RateLimit-Limit": "600.0",
+        "X-RateLimit-Remaining": "84.0",
+        "X-RateLimit-Reset": "1795166917",
+        "X-RateLimit-Window": "60"
+      }
+    },
+    {
+      "file": "archive_93.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=43.2965&longitude=5.3698&start_date=2020-04-13&end_date=2026-11-15&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Crelative_humidity_2m_mean%2Cdew_point_2m_mean%2Cprecipitation_sum&timezone=UTC",
+      "sha256": "cfb53abc1664ce11952b7443124a2433446a645aee6ca9d6ab019c160a2a7480",
+      "retrieved_at": "2026-11-20T09:27:48.400373+00:00",
+      "response_headers": {
+        "Date": "Fri, 20 Nov 2026 09:27:48 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Transfer-Encoding": "chunked",
+        "Connection": "close",
+        "X-RateLimit-Cost": "103.200005",
+        "X-RateLimit-Limit": "600.0",
+        "X-RateLimit-Remaining": "0.0",
+        "X-RateLimit-Reset": "1795166917",
+        "X-RateLimit-Window": "60"
+      }
+    }
+  ],
+  "status": "failed",
+  "error": "HTTP Error 429: Too Many Requests"
+}

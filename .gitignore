@@ -1,0 +1,6 @@
+resume.txt
+.venv/
+__pycache__/
+docs/
+tests/
+

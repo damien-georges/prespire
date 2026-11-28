@@ -1,0 +1,77 @@
+{
+  "source": "rs_iqvia",
+  "publication_version": "1794498289",
+  "indicator": "25",
+  "retrieved_at": "2026-11-15T15:18:02.968712+00:00",
+  "files": [
+    {
+      "file": "version.txt",
+      "url": "https://www.sentiweb.fr/api/v1/datasets/rest/version",
+      "sha256": "8159e0f73f9ca8b3df28eae59a28cba6b8ed675ccd1e7f79dc956929859e29ca",
+      "retrieved_at": "2026-11-15T15:18:02.968850+00:00",
+      "response_headers": {
+        "Date": "Sun, 15 Nov 2026 15:18:02 GMT",
+        "Server": "Apache",
+        "X-API-query-format": "application/json",
+        "X-RateLimit-Remaining": "14",
+        "X-RateLimit-Reset": "600",
+        "X-RateLimit-Limit": "15",
+        "X-RateLimit-Policy": "15;w=600",
+        "X-API-method-format": "text/plain",
+        "X-API-resolved-format": "application/json",
+        "Content-Length": "12",
+        "Access-Control-Allow-Origin": "*",
+        "Connection": "close",
+        "Content-Type": "application/json"
+      }
+    },
+    {
+      "file": "indicators.json",
+      "url": "https://www.sentiweb.fr/api/v1/datasets/rest/indicators",
+      "sha256": "20cfa83e587ecd7624b576d9ee26d611ba8150aa84b494be722605ee74dcc82f",
+      "retrieved_at": "2026-11-15T15:18:03.009916+00:00",
+      "response_headers": {
+        "Date": "Sun, 15 Nov 2026 15:18:02 GMT",
+        "Server": "Apache",
+        "X-API-query-format": "application/json",
+        "X-RateLimit-Remaining": "13",
+        "X-RateLimit-Reset": "600",
+        "X-RateLimit-Limit": "15",
+        "X-RateLimit-Policy": "15;w=600",
+        "X-API-method-format": "application/json",
+        "X-API-resolved-format": "application/json",
+        "Last-Modified": "Thu, 12 Nov 2026 15:45:12 GMT",
+        "Content-Length": "16498",
+        "Access-Control-Allow-Origin": "*",
+        "Connection": "close",
+        "Content-Type": "application/json"
+      }
+    },
+    {
+      "file": "dataset_0.csv",
+      "url": "https://www.sentiweb.fr/api/v1/datasets/rest/dataset?id=inc-25-RDD-ds2&span=all&%24format=csv",
+      "sha256": "eb5b30c83dbcb20de75f2060d1fd002a37e9f46f53056caf365d74ab059c5e47",
+      "retrieved_at": "2026-11-15T15:18:03.078312+00:00",
+      "response_headers": {
+        "Date": "Sun, 15 Nov 2026 15:18:03 GMT",
+        "Server": "Apache",
+        "X-API-query-format": "text/csv",
+        "X-RateLimit-Remaining": "12",
+        "X-RateLimit-Reset": "600",
+        "X-RateLimit-Limit": "15",
+        "X-RateLimit-Policy": "15;w=600",
+        "X-API-method-format": "application/json",
+        "X-API-resolved-format": "text/csv",
+        "Last-Modified": "Thu, 12 Nov 2026 15:44:49 GMT",
+        "Content-Length": "172599",
+        "X-API-bundleId": "1794498289",
+        "X-API-db-version": "1794498289",
+        "Access-Control-Allow-Origin": "*",
+        "Connection": "close",
+        "Content-Type": "text/csv;charset=ISO-8859-1"
+      }
+    }
+  ],
+  "status": "failed",
+  "error": "CSV bundle does not match /version; publication may be changing"
+}

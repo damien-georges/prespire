@@ -1,0 +1,161 @@
+{
+  "source": "rs_iqvia",
+  "publication_version": "1795014851",
+  "indicator": "25",
+  "retrieved_at": "2026-11-20T09:25:39.925159+00:00",
+  "files": [
+    {
+      "file": "version.txt",
+      "url": "https://www.sentiweb.fr/api/v1/datasets/rest/version",
+      "sha256": "73d3b56f16f698f2d58dd5dab7f81b4ccf68121056f238cea7fe5c5d532578ce",
+      "retrieved_at": "2026-11-20T09:25:39.925339+00:00",
+      "response_headers": {
+        "Date": "Fri, 20 Nov 2026 09:25:39 GMT",
+        "Server": "Apache",
+        "X-API-query-format": "application/json",
+        "X-RateLimit-Remaining": "14",
+        "X-RateLimit-Reset": "600",
+        "X-RateLimit-Limit": "15",
+        "X-RateLimit-Policy": "15;w=600",
+        "X-API-method-format": "text/plain",
+        "X-API-resolved-format": "application/json",
+        "Content-Length": "12",
+        "Access-Control-Allow-Origin": "*",
+        "Connection": "close",
+        "Content-Type": "application/json"
+      }
+    },
+    {
+      "file": "indicators.json",
+      "url": "https://www.sentiweb.fr/api/v1/datasets/rest/indicators",
+      "sha256": "08729f282a0cefd7a15cb5f7cfd92da79564437484763e9f344108a58d354e5d",
+      "retrieved_at": "2026-11-20T09:25:39.958562+00:00",
+      "response_headers": {
+        "Date": "Fri, 20 Nov 2026 09:25:39 GMT",
+        "Server": "Apache",
+        "X-API-query-format": "application/json",
+        "X-RateLimit-Remaining": "13",
+        "X-RateLimit-Reset": "600",
+        "X-RateLimit-Limit": "15",
+        "X-RateLimit-Policy": "15;w=600",
+        "X-API-method-format": "application/json",
+        "X-API-resolved-format": "application/json",
+        "Last-Modified": "Wed, 18 Nov 2026 15:14:34 GMT",
+        "Content-Length": "16498",
+        "Access-Control-Allow-Origin": "*",
+        "Connection": "close",
+        "Content-Type": "application/json"
+      }
+    },
+    {
+      "file": "dataset_0.csv",
+      "url": "https://www.sentiweb.fr/api/v1/datasets/rest/dataset?id=inc-25-RDD-ds2&span=all&%24format=csv",
+      "sha256": "10563913243a901d17c44eae998cf27062def0948914795754956a5f99afde38",
+      "retrieved_at": "2026-11-20T09:25:40.017280+00:00",
+      "response_headers": {
+        "Date": "Fri, 20 Nov 2026 09:25:39 GMT",
+        "Server": "Apache",
+        "X-API-query-format": "text/csv",
+        "X-RateLimit-Remaining": "12",
+        "X-RateLimit-Reset": "600",
+        "X-RateLimit-Limit": "15",
+        "X-RateLimit-Policy": "15;w=600",
+        "X-API-method-format": "application/json",
+        "X-API-resolved-format": "text/csv",
+        "Last-Modified": "Wed, 18 Nov 2026 15:14:11 GMT",
+        "Content-Length": "173117",
+        "X-API-bundleId": "1795014851",
+        "X-API-db-version": "1795014851",
+        "Access-Control-Allow-Origin": "*",
+        "Connection": "close",
+        "Content-Type": "text/csv;charset=ISO-8859-1"
+      }
+    },
+    {
+      "file": "dataset_1.csv",
+      "url": "https://www.sentiweb.fr/api/v1/datasets/rest/dataset?id=inc-25-PAY-ds2&span=all&%24format=csv",
+      "sha256": "46d78d2d1989ba5712c3615b267ac8cacc09ec48141df25a79c5c77a00ca9f1b",
+      "retrieved_at": "2026-11-20T09:25:40.164899+00:00",
+      "response_headers": {
+        "Date": "Fri, 20 Nov 2026 09:25:40 GMT",
+        "Server": "Apache",
+        "X-API-query-format": "text/csv",
+        "X-RateLimit-Remaining": "11",
+        "X-RateLimit-Reset": "600",
+        "X-RateLimit-Limit": "15",
+        "X-RateLimit-Policy": "15;w=600",
+        "X-API-method-format": "application/json",
+        "X-API-resolved-format": "text/csv",
+        "Last-Modified": "Wed, 18 Nov 2026 15:14:11 GMT",
+        "Content-Length": "15883",
+        "X-API-bundleId": "1795014851",
+        "X-API-db-version": "1795014851",
+        "Access-Control-Allow-Origin": "*",
+        "Connection": "close",
+        "Content-Type": "text/csv;charset=ISO-8859-1"
+      }
+    },
+    {
+      "file": "version_after.txt",
+      "url": "https://www.sentiweb.fr/api/v1/datasets/rest/version",
+      "sha256": "73d3b56f16f698f2d58dd5dab7f81b4ccf68121056f238cea7fe5c5d532578ce",
+      "retrieved_at": "2026-11-20T09:25:40.203005+00:00",
+      "response_headers": {
+        "Date": "Fri, 20 Nov 2026 09:25:40 GMT",
+        "Server": "Apache",
+        "X-API-query-format": "application/json",
+        "X-RateLimit-Remaining": "10",
+        "X-RateLimit-Reset": "600",
+        "X-RateLimit-Limit": "15",
+        "X-RateLimit-Policy": "15;w=600",
+        "X-API-method-format": "text/plain",
+        "X-API-resolved-format": "application/json",
+        "Content-Length": "12",
+        "Access-Control-Allow-Origin": "*",
+        "Connection": "close",
+        "Content-Type": "application/json"
+      }
+    }
+  ],
+  "datasets": [
+    {
+      "id": "inc-25-RDD-ds2",
+      "geo": "RDD",
+      "geo_nuts": "NUTS-1",
+      "datasource": "rs_iqvia",
+      "time_scale": "week",
+      "spans": [
+        "all"
+      ],
+      "formats": [
+        "csv",
+        "json"
+      ],
+      "time_period": {
+        "frequency": "week",
+        "start": 202016,
+        "end": 202646
+      }
+    },
+    {
+      "id": "inc-25-PAY-ds2",
+      "geo": "PAY",
+      "geo_nuts": "NUTS-0",
+      "datasource": "rs_iqvia",
+      "time_scale": "week",
+      "spans": [
+        "all"
+      ],
+      "formats": [
+        "csv",
+        "json"
+      ],
+      "time_period": {
+        "frequency": "week",
+        "start": 202016,
+        "end": 202646
+      }
+    }
+  ],
+  "status": "validated"
+}

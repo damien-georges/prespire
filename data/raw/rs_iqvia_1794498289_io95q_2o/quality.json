@@ -1,0 +1,132 @@
+[
+  {
+    "dataset_id": "inc-25-RDD-ds2",
+    "source": "rs_iqvia",
+    "units": "consultations per 100,000 inhabitants",
+    "rows": 4459,
+    "first_week": "2020-04-13",
+    "last_week": "2026-11-02",
+    "regions": [
+      "11",
+      "24",
+      "27",
+      "28",
+      "32",
+      "44",
+      "52",
+      "53",
+      "75",
+      "76",
+      "84",
+      "93",
+      "94"
+    ],
+    "missing_weeks": {},
+    "missing_incidence": 0,
+    "missing_confidence_bounds": 0,
+    "stale": false,
+    "csv_columns": [
+      "week",
+      "geo_insee",
+      "indicator",
+      "inc",
+      "inc100",
+      "inc_up",
+      "inc_low",
+      "inc100_up",
+      "inc100_low"
+    ],
+    "source_metadata": {
+      "columns": {
+        "geo": "geo_insee",
+        "indicator": 25,
+        "time": "week",
+        "value": [
+          "inc",
+          "inc_low",
+          "inc_up",
+          "inc100",
+          "inc100_low",
+          "inc100_up"
+        ]
+      },
+      "query": {
+        "geo_ref": "insee",
+        "indicator": 25,
+        "type": "all",
+        "datasource": "rs_iqvia",
+        "period": [
+          202016,
+          202645
+        ],
+        "geo": [
+          "RDD",
+          0
+        ]
+      },
+      "compact": false,
+      "time": "week",
+      "source": "r&#233;seau Sentinelles (IPLESP, INSERM, Sorbonne Universit&#233;), IQVIA EMR,  https://www.sentiweb.fr",
+      "date": "2026-11-12T16:44:44+0100"
+    }
+  },
+  {
+    "dataset_id": "inc-25-PAY-ds2",
+    "source": "rs_iqvia",
+    "units": "consultations per 100,000 inhabitants",
+    "rows": 343,
+    "first_week": "2020-04-13",
+    "last_week": "2026-11-02",
+    "regions": [
+      "FR"
+    ],
+    "missing_weeks": {},
+    "missing_incidence": 0,
+    "missing_confidence_bounds": 0,
+    "stale": false,
+    "csv_columns": [
+      "week",
+      "geo_insee",
+      "indicator",
+      "inc",
+      "inc100",
+      "inc_up",
+      "inc_low",
+      "inc100_up",
+      "inc100_low"
+    ],
+    "source_metadata": {
+      "columns": {
+        "geo": "geo_insee",
+        "indicator": 25,
+        "time": "week",
+        "value": [
+          "inc",
+          "inc_low",
+          "inc_up",
+          "inc100",
+          "inc100_low",
+          "inc100_up"
+        ]
+      },
+      "query": {
+        "geo_ref": "insee",
+        "indicator": 25,
+        "type": "all",
+        "datasource": "rs_iqvia",
+        "period": [
+          202016,
+          202645
+        ],
+        "geo": [
+          "PAY",
+          1
+        ]
+      },
+      "compact": false,
+      "time": "week",
+      "source": "r&#233;seau Sentinelles (IPLESP, INSERM, Sorbonne Universit&#233;), IQVIA EMR,  https://www.sentiweb.fr",
+      "date": "2026-11-12T16:44:44+0100"
+    }
+  }
+]

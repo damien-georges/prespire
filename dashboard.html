@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prespire, Île-de-France Respiratory Forecast</title>
+  <meta name="description" content="Weekly forecast of acute respiratory infection doctor visits per 100,000 inhabitants in Île-de-France.">
+  <style>
+/* Hallmark · shape: App Screen · genre: editorial · theme: Grid (deal 1/3, seed explainer-diagram-showing-how-810b·fea54ca4·2026-11-28·r0) · job: try · draw: 923c1c
+ * hero: Corridor · nav: masthead · footer: colophon block · imagery: none · signature: split ultramarine IdF outlook with attached units over fully-labelled static forecast SVG
+ * axes: light/grotesk-sans/cool · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: E, attached explicit units to every hero figure and labelled every chart zone in plain English */
+/* Hallmark · waive 26b · zero form controls and no aria-disabled on this static report · static Île-de-France forecast report has no form inputs */
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 2rem;
+  --text-display: clamp(2.5rem, 4.6vw, 4.4rem);
+  --text-poster: clamp(3.4rem, 6.2vw, 5.75rem);
+  --text-section: clamp(1.75rem, 2.2vw + 0.8rem, 2.6rem);
+  --container: 1320px; --gutter: 48px; --gap-columns: 28px;
+  --color-paper: oklch(97.5% 0.005 90);
+  --color-paper-2: oklch(94.2% 0.006 90);
+  --color-paper-3: oklch(90.5% 0.008 90);
+  --color-ink: oklch(19% 0.022 266);
+  --color-ink-2: oklch(31% 0.02 266);
+  --color-muted: oklch(47% 0.016 266);
+  --color-rule: oklch(86% 0.008 90);
+  --color-field: oklch(44% 0.2 266);
+  --color-field-ink: oklch(97.5% 0.005 90);
+  --color-field-rule: oklch(97.5% 0.005 90 / 0.35);
+  --color-field-soft: oklch(44% 0.2 266 / 0.10);
+  --color-mark: oklch(57% 0.215 29);
+  --color-mark-ink: oklch(97.5% 0.005 90);
+  --color-mark-soft: oklch(57% 0.215 29 / 0.16);
+  --color-mark-edge: oklch(57% 0.215 29 / 0.65);
+  --color-focus: oklch(46% 0.2 266);
+  --font-display: "Radio Canada Big", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Radio Canada", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  --rule-hair: 1px;
+  --tracking-display: -0.035em;
+  --display-weight: 700;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); }
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--color-field);
+}
+::selection { background: var(--color-mark); color: var(--color-mark-ink); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+h1, h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.02;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+p { margin: 0; text-wrap: pretty; }
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.num { font-variant-numeric: tabular-nums; }
+
+/* Masthead */
+.masthead {
+  padding-block: var(--space-lg);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+.masthead-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+}
+.wordmark {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  column-gap: var(--space-sm);
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  line-height: 0.95;
+  color: var(--color-ink);
+}
+.wordmark::before {
+  content: "";
+  grid-row: span 2;
+  width: var(--space-lg);
+  height: var(--space-lg);
+  background: var(--color-mark);
+}
+.wordmark-strong { font-weight: var(--display-weight); }
+.wordmark-light { font-weight: 400; color: var(--color-muted); }
+
+.masthead-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hero outlook sheet: Swiss split (white left, ultramarine right) */
+.outlook-sheet {
+  position: relative;
+  background: var(--color-paper);
+}
+.outlook-field-bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 47%;
+  background: var(--color-field);
+  color: var(--color-field-ink);
+  z-index: 0;
+}
+.outlook-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  row-gap: var(--space-xl);
+  padding-block: var(--space-2xl);
+  align-items: end;
+}
+.outlook-left {
+  grid-column: 1 / span 6;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+.region-heading {
+  font-size: var(--text-display);
+  line-height: 0.96;
+}
+.outlook-summary {
+  margin-top: var(--space-sm);
+  font-size: var(--text-lg);
+  line-height: 1.4;
+  color: var(--color-ink-2);
+  max-width: 38ch;
+}
+.kpi-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  padding-top: var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+.kpi-label {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  margin-bottom: var(--space-2xs);
+}
+.kpi-val-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs);
+}
+.kpi-val {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--display-weight);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+.kpi-unit {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-muted);
+}
+.kpi-sub {
+  margin-top: var(--space-2xs);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.outlook-right {
+  grid-column: 8 / span 5;
+  color: var(--color-field-ink);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding-left: var(--space-sm);
+}
+.outlook-right .kpi-label,
+.outlook-right .kpi-sub {
+  color: var(--color-field-ink);
+}
+.forecast-hero-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+.forecast-hero-num {
+  font-family: var(--font-display);
+  font-size: var(--text-poster);
+  font-weight: var(--display-weight);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-field-ink);
+}
+.forecast-hero-unit {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-field-ink);
+}
+.forecast-delta {
+  margin-top: var(--space-sm);
+  font-size: var(--text-md);
+  font-weight: 500;
+  color: var(--color-field-ink);
+}
+.forecast-band-row {
+  padding-top: var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-field-rule);
+}
+.forecast-band-val {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--display-weight);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-field-ink);
+}
+
+/* Retrospective notice strip */
+.notice-band {
+  background: var(--color-paper-2);
+  padding-block: var(--space-md);
+}
+.notice-inner {
+  display: grid;
+  grid-template-columns: var(--space-sm) minmax(0, 1fr);
+  column-gap: var(--space-sm);
+  align-items: start;
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  max-width: 96ch;
+}
+.notice-inner::before {
+  content: "";
+  width: var(--space-sm);
+  height: var(--space-sm);
+  margin-top: var(--space-2xs);
+  background: var(--color-mark);
+}
+.notice-inner strong { color: var(--color-ink); font-weight: 600; }
+
+/* Chart & benchmark sections */
+.section {
+  padding-block: var(--space-2xl);
+}
+.section--well {
+  background: var(--color-paper-2);
+}
+.section-head {
+  margin-bottom: var(--space-lg);
+}
+.section-head h2 {
+  font-size: var(--text-section);
+}
+.section-note {
+  margin-top: var(--space-xs);
+  font-size: var(--text-md);
+  color: var(--color-ink-2);
+  max-width: 70ch;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-lg);
+  margin-bottom: var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.swatch-pred {
+  width: 22px;
+  height: 3px;
+  display: inline-block;
+  background: var(--color-mark);
+}
+.swatch-pred-band {
+  width: 16px;
+  height: 10px;
+  display: inline-block;
+  background: var(--color-mark-soft);
+  border: var(--rule-hair) solid var(--color-mark);
+}
+.swatch-obs {
+  width: 20px;
+  height: 2px;
+  display: inline-block;
+  background: var(--color-field);
+}
+.swatch-obs-band {
+  width: 16px;
+  height: 10px;
+  display: inline-block;
+  background: var(--color-field-soft);
+  border: var(--rule-hair) solid var(--color-field);
+}
+
+svg.chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Public-facing plain-language chart summary well */
+.chart-takeaway {
+  margin-top: var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  font-size: var(--text-md);
+  line-height: 1.55;
+}
+.chart-takeaway strong {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+}
+.chart-takeaway p {
+  max-width: 72ch;
+}
+
+/* Technical provenance strip */
+.freshness-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: var(--space-md) var(--space-lg);
+  margin: var(--space-lg) 0 0;
+  padding-top: var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+.freshness-bar dt {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+.freshness-bar dd {
+  margin: var(--space-3xs) 0 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Swiss hairline tables */
+.table-wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+th, td {
+  text-align: left;
+  padding: var(--space-sm) var(--space-sm);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+th {
+  font-weight: 500;
+  color: var(--color-muted);
+  border-bottom: 2px solid var(--color-ink);
+}
+th.num, td.num { text-align: right; }
+tbody tr.highlight td {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+tbody tr.highlight td:first-child {
+  color: var(--color-mark);
+}
+
+/* Colophon footer */
+footer {
+  padding-block: var(--space-xl);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-lg);
+}
+
+@media (max-width: 60rem) {
+  :root { --gutter: 20px; --gap-columns: 16px; }
+  .outlook-field-bg { display: none; }
+  .outlook-left, .outlook-right { grid-column: 1 / span 12; }
+  .outlook-right {
+    background: var(--color-field);
+    color: var(--color-field-ink);
+    padding: var(--space-lg);
+  }
+}
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-row">
+      <div class="wordmark">
+        <span class="wordmark-strong">Prespire</span>
+        <span class="wordmark-light">Île-de-France</span>
+      </div>
+      <div class="masthead-meta">
+        <span>Forecast for week of 23 Nov 2026</span>
+        <span>Data retrieved 20 Nov 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="outlook-sheet" aria-label="Île-de-France weekly outlook">
+      <div class="outlook-field-bg" aria-hidden="true"></div>
+      <div class="container outlook-grid">
+        <div class="outlook-left">
+          <div>
+            <h1 class="region-heading">Île-de-France</h1>
+            <p class="outlook-summary">Expected weekly doctor visits for acute respiratory infections (IRA), forecast two weeks ahead of the latest public report.</p>
+          </div>
+          <div class="kpi-pair">
+            <div>
+              <p class="kpi-label">Last reported week (9 Nov 2026)</p>
+              <div class="kpi-val-line">
+                <span class="kpi-val num">95.0</span>
+                <span class="kpi-unit">visits / 100k inhabitants</span>
+              </div>
+              <p class="kpi-sub num">Sentinelles survey CI: 82 to 108</p>
+            </div>
+            <div>
+              <p class="kpi-label">Average error last winter (2025 to 2026)</p>
+              <div class="kpi-val-line">
+                <span class="kpi-val num">22.1</span>
+                <span class="kpi-unit">visits / 100k inhabitants</span>
+              </div>
+              <p class="kpi-sub num">25% lower error than repeating last week (29.3)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="outlook-right">
+          <div>
+            <p class="kpi-label">Forecast for week of 23 Nov 2026</p>
+            <div class="forecast-hero-line">
+              <span class="forecast-hero-num num">156.6</span>
+              <span class="forecast-hero-unit">visits per 100,000 inhabitants</span>
+            </div>
+            <p class="forecast-delta num">+61.6 visits per 100,000 inhabitants (61.6 higher than week of 9 Nov 2026)</p>
+          </div>
+          <div class="forecast-band-row">
+            <p class="kpi-label">80% forecast interval</p>
+            <p class="forecast-band-val num">104 to 237 visits / 100k inhabitants</p>
+            <p class="kpi-sub">Sized from past out-of-sample forecast errors</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="notice-band" role="note">
+      <div class="container">
+        <div class="notice-inner">
+          <p><strong>How to read these numbers:</strong> Historical Sentinelles data include revisions; backtests below are retrospective evaluations on revised data.
+          Sentinelles survey bounds are <strong>empirical confidence intervals (CI)</strong> around reported visits; the red band is the model’s <strong>80% forecast interval</strong> based on past out-of-sample errors (observed coverage, not a guarantee).</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="chart-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="chart-heading">Forecast vs. actual visits in Île-de-France</h2>
+          <p class="section-note">The shaded test season (left) shows out-of-sample predictions and their 80% range against actual visits. Autumn 2026 weeks (middle) are recent training input with no backtest plotted; the current week (16 Nov 2026) is unreported before the live forecast (23 Nov 2026).</p>
+        </div>
+
+        <div class="legend" aria-label="Chart legend">
+          <span class="legend-item"><span class="swatch-pred"></span>Model forecast (2 weeks ahead)</span>
+          <span class="legend-item"><span class="swatch-pred-band"></span>80% forecast interval</span>
+          <span class="legend-item"><span class="swatch-obs"></span>Actual visits (Sentinelles)</span>
+          <span class="legend-item"><span class="swatch-obs-band"></span>Sentinelles survey CI</span>
+        </div>
+
+        <svg class="chart" viewBox="0 0 1120 448" role="img" aria-label="Île-de-France respiratory doctor visit forecast and 80 percent range across the 2025 to 2026 test season, autumn 2026 input weeks, and live forecast"><rect x="96.0" y="50" width="718.8" height="348" fill="var(--color-paper-2)"/><line x1="96.0" x2="96.0" y1="50" y2="398" stroke="var(--color-rule)" stroke-width="1" stroke-dasharray="3 3"/><line x1="814.8" x2="814.8" y1="50" y2="398" stroke="var(--color-rule)" stroke-width="1" stroke-dasharray="3 3"/><text x="104.0" y="36" fill="var(--color-ink)" font-size="12" font-weight="600">2025 to 2026 test season: 92.2% of actuals inside 80% range</text><text x="892.9" y="28" text-anchor="middle" fill="var(--color-muted)" font-size="11" font-weight="600">New season input</text><text x="892.9" y="42" text-anchor="middle" fill="var(--color-muted)" font-size="10.5">(used to train live forecast)</text><line x1="60" x2="992" y1="398.0" y2="398.0" stroke="var(--color-rule)" stroke-width="1"/><text x="50" y="402.0" text-anchor="end" fill="var(--color-muted)" font-size="11.5">0</text><line x1="60" x2="992" y1="328.4" y2="328.4" stroke="var(--color-rule)" stroke-width="1"/><text x="50" y="332.4" text-anchor="end" fill="var(--color-muted)" font-size="11.5">120</text><line x1="60" x2="992" y1="258.8" y2="258.8" stroke="var(--color-rule)" stroke-width="1"/><text x="50" y="262.8" text-anchor="end" fill="var(--color-muted)" font-size="11.5">240</text><line x1="60" x2="992" y1="189.2" y2="189.2" stroke="var(--color-rule)" stroke-width="1"/><text x="50" y="193.2" text-anchor="end" fill="var(--color-muted)" font-size="11.5">360</text><line x1="60" x2="992" y1="119.6" y2="119.6" stroke="var(--color-rule)" stroke-width="1"/><text x="50" y="123.6" text-anchor="end" fill="var(--color-muted)" font-size="11.5">480</text><line x1="60" x2="992" y1="50.0" y2="50.0" stroke="var(--color-rule)" stroke-width="1"/><text x="50" y="54.0" text-anchor="end" fill="var(--color-muted)" font-size="11.5">600</text><text x="16" y="224.0" transform="rotate(-90 16 224.0)" text-anchor="middle" fill="var(--color-muted)" font-size="11.5">Doctor visits per 100,000 inhabitants</text><rect x="971.1" y="50" width="13.6" height="348" fill="var(--color-paper-3)"/><line x1="977.9" x2="977.9" y1="50" y2="398" stroke="var(--color-muted)" stroke-width="1" stroke-dasharray="3 3"/><text x="977.9" y="36" text-anchor="middle" fill="var(--color-muted)" font-size="10.5" font-weight="600">Gap</text><polygon points="60.0,374.2 74.1,362.6 88.2,346.4 102.4,328.4 116.5,322.0 130.6,311.0 144.7,298.8 158.8,293.6 173.0,301.7 187.1,318.0 201.2,330.7 215.3,327.8 229.5,327.2 243.6,297.1 257.7,278.5 271.8,246.6 285.9,216.5 300.1,206.0 314.2,255.3 328.3,266.9 342.4,240.2 356.5,266.9 370.7,287.8 384.8,294.2 398.9,303.5 413.0,318.5 427.2,316.2 441.3,333.6 455.4,358.0 469.5,354.5 483.6,350.4 497.8,341.7 511.9,339.4 526.0,351.0 540.1,351.6 554.2,363.2 568.4,370.7 582.5,368.4 596.6,370.2 610.7,364.9 624.8,370.7 639.0,364.4 653.1,366.7 667.2,370.7 681.3,378.3 695.5,376.5 709.6,377.7 723.7,382.3 737.8,378.3 751.9,371.9 766.1,378.9 780.2,381.2 794.3,381.2 808.4,370.2 822.5,352.8 836.7,341.7 850.8,329.0 864.9,312.2 879.0,312.7 893.2,308.1 907.3,314.5 921.4,320.3 935.5,335.9 949.6,329.0 963.8,335.4 963.8,350.4 949.6,344.1 935.5,351.6 921.4,337.7 907.3,331.9 893.2,325.5 879.0,329.6 864.9,329.0 850.8,344.1 836.7,355.7 822.5,364.9 808.4,380.6 794.3,390.5 780.2,391.6 766.1,388.7 751.9,382.9 737.8,387.0 723.7,389.9 709.6,385.8 695.5,384.7 681.3,386.4 667.2,380.0 653.1,376.5 639.0,374.8 624.8,380.0 610.7,375.4 596.6,380.0 582.5,378.3 568.4,381.2 554.2,374.8 540.1,364.4 526.0,363.8 511.9,353.3 497.8,355.1 483.6,362.6 469.5,366.1 455.4,370.2 441.3,349.3 427.2,332.5 413.0,334.8 398.9,321.4 384.8,312.7 370.7,306.9 356.5,287.2 342.4,263.4 328.3,290.7 314.2,280.3 300.1,231.0 285.9,240.2 271.8,268.7 257.7,298.2 243.6,315.1 229.5,342.3 215.3,342.9 201.2,346.4 187.1,335.4 173.0,319.1 158.8,312.2 144.7,316.2 130.6,327.8 116.5,337.1 102.4,342.9 88.2,359.1 74.1,373.6 60.0,384.1" fill="var(--color-field-soft)"/><polygon points="102.4,326.1 116.5,292.3 130.6,262.6 144.7,264.2 158.8,238.0 173.0,225.6 187.1,270.3 201.2,278.6 215.3,262.0 229.5,275.3 243.6,260.8 257.7,253.0 271.8,160.4 285.9,145.8 300.1,88.0 314.2,174.2 328.3,177.4 342.4,162.8 356.5,167.3 370.7,106.9 384.8,202.6 398.9,233.2 413.0,241.2 427.2,262.3 441.3,319.1 455.4,317.1 469.5,315.6 483.6,344.6 497.8,336.3 511.9,332.5 526.0,321.3 540.1,327.2 554.2,353.2 568.4,354.7 582.5,358.4 596.6,365.2 610.7,360.4 624.8,361.1 639.0,355.1 653.1,362.5 667.2,356.2 681.3,358.3 695.5,359.0 709.6,373.4 723.7,371.6 737.8,372.0 751.9,374.7 766.1,370.2 780.2,362.6 794.3,371.4 808.4,373.9 808.4,387.7 794.3,386.6 780.2,382.7 766.1,386.1 751.9,388.1 737.8,386.9 723.7,386.7 709.6,387.5 695.5,381.2 681.3,380.9 667.2,380.0 653.1,382.7 639.0,379.5 624.8,382.1 610.7,381.8 596.6,383.9 582.5,380.9 568.4,379.3 554.2,378.6 540.1,367.3 526.0,364.6 511.9,369.5 497.8,371.2 483.6,374.9 469.5,362.2 455.4,362.8 441.3,363.7 427.2,338.7 413.0,329.4 398.9,325.9 384.8,312.4 370.7,270.4 356.5,297.0 342.4,294.9 328.3,301.4 314.2,300.0 300.1,262.1 285.9,287.5 271.8,293.9 257.7,334.6 243.6,338.0 229.5,344.4 215.3,338.6 201.2,345.9 187.1,342.2 173.0,322.6 158.8,328.0 144.7,339.5 130.6,338.8 116.5,351.9 102.4,366.7" fill="var(--color-mark-soft)"/><path d="M 102.4 326.1 L 116.5 292.3 L 130.6 262.6 L 144.7 264.2 L 158.8 238.0 L 173.0 225.6 L 187.1 270.3 L 201.2 278.6 L 215.3 262.0 L 229.5 275.3 L 243.6 260.8 L 257.7 253.0 L 271.8 160.4 L 285.9 145.8 L 300.1 88.0 L 314.2 174.2 L 328.3 177.4 L 342.4 162.8 L 356.5 167.3 L 370.7 106.9 L 384.8 202.6 L 398.9 233.2 L 413.0 241.2 L 427.2 262.3 L 441.3 319.1 L 455.4 317.1 L 469.5 315.6 L 483.6 344.6 L 497.8 336.3 L 511.9 332.5 L 526.0 321.3 L 540.1 327.2 L 554.2 353.2 L 568.4 354.7 L 582.5 358.4 L 596.6 365.2 L 610.7 360.4 L 624.8 361.1 L 639.0 355.1 L 653.1 362.5 L 667.2 356.2 L 681.3 358.3 L 695.5 359.0 L 709.6 373.4 L 723.7 371.6 L 737.8 372.0 L 751.9 374.7 L 766.1 370.2 L 780.2 362.6 L 794.3 371.4 L 808.4 373.9" fill="none" stroke="var(--color-mark-edge)" stroke-width="1.1"/><path d="M 102.4 366.7 L 116.5 351.9 L 130.6 338.8 L 144.7 339.5 L 158.8 328.0 L 173.0 322.6 L 187.1 342.2 L 201.2 345.9 L 215.3 338.6 L 229.5 344.4 L 243.6 338.0 L 257.7 334.6 L 271.8 293.9 L 285.9 287.5 L 300.1 262.1 L 314.2 300.0 L 328.3 301.4 L 342.4 294.9 L 356.5 297.0 L 370.7 270.4 L 384.8 312.4 L 398.9 325.9 L 413.0 329.4 L 427.2 338.7 L 441.3 363.7 L 455.4 362.8 L 469.5 362.2 L 483.6 374.9 L 497.8 371.2 L 511.9 369.5 L 526.0 364.6 L 540.1 367.3 L 554.2 378.6 L 568.4 379.3 L 582.5 380.9 L 596.6 383.9 L 610.7 381.8 L 624.8 382.1 L 639.0 379.5 L 653.1 382.7 L 667.2 380.0 L 681.3 380.9 L 695.5 381.2 L 709.6 387.5 L 723.7 386.7 L 737.8 386.9 L 751.9 388.1 L 766.1 386.1 L 780.2 382.7 L 794.3 386.6 L 808.4 387.7" fill="none" stroke="var(--color-mark-edge)" stroke-width="1.1"/><path d="M 102.4 350.5 L 116.5 328.2 L 130.6 308.4 L 144.7 309.5 L 158.8 292.1 L 173.0 283.9 L 187.1 313.6 L 201.2 319.1 L 215.3 308.0 L 229.5 316.9 L 243.6 307.2 L 257.7 302.1 L 271.8 240.7 L 285.9 231.0 L 300.1 192.7 L 314.2 249.8 L 328.3 251.9 L 342.4 242.3 L 356.5 245.3 L 370.7 205.3 L 384.8 268.7 L 398.9 289.0 L 413.0 294.2 L 427.2 308.2 L 441.3 345.9 L 455.4 344.6 L 469.5 343.6 L 483.6 362.9 L 497.8 357.3 L 511.9 354.8 L 526.0 347.3 L 540.1 351.3 L 554.2 368.5 L 568.4 369.5 L 582.5 371.9 L 596.6 376.5 L 610.7 373.3 L 624.8 373.8 L 639.0 369.8 L 653.1 374.7 L 667.2 370.4 L 681.3 371.8 L 695.5 372.4 L 709.6 381.9 L 723.7 380.7 L 737.8 380.9 L 751.9 382.8 L 766.1 379.7 L 780.2 374.7 L 794.3 380.6 L 808.4 382.3" fill="none" stroke="var(--color-mark)" stroke-width="2.8" stroke-linejoin="miter"/><path d="M 60.0 378.9 L 74.1 367.8 L 88.2 352.8 L 102.4 335.9 L 116.5 329.6 L 130.6 319.1 L 144.7 307.5 L 158.8 302.9 L 173.0 310.4 L 187.1 326.7 L 201.2 338.3 L 215.3 335.4 L 229.5 334.8 L 243.6 306.4 L 257.7 288.4 L 271.8 257.6 L 285.9 228.6 L 300.1 218.2 L 314.2 268.1 L 328.3 279.1 L 342.4 251.8 L 356.5 277.4 L 370.7 297.7 L 384.8 303.5 L 398.9 312.7 L 413.0 326.7 L 427.2 324.3 L 441.3 341.2 L 455.4 364.4 L 469.5 360.3 L 483.6 356.8 L 497.8 348.1 L 511.9 346.4 L 526.0 357.4 L 540.1 358.0 L 554.2 369.0 L 568.4 376.0 L 582.5 373.1 L 596.6 374.8 L 610.7 370.2 L 624.8 375.4 L 639.0 369.6 L 653.1 371.9 L 667.2 375.4 L 681.3 382.3 L 695.5 380.6 L 709.6 381.8 L 723.7 386.4 L 737.8 382.3 L 751.9 377.7 L 766.1 384.1 L 780.2 386.4 L 794.3 385.8 L 808.4 375.4 L 822.5 358.6 L 836.7 348.7 L 850.8 336.5 L 864.9 320.9 L 879.0 321.4 L 893.2 316.8 L 907.3 323.2 L 921.4 329.0 L 935.5 344.1 L 949.6 336.5 L 963.8 342.9" fill="none" stroke="var(--color-field)" stroke-width="1.65" stroke-linejoin="miter"/><circle cx="60.0" cy="378.9" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="74.1" cy="367.8" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="88.2" cy="352.8" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="102.4" cy="335.9" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="116.5" cy="329.6" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="130.6" cy="319.1" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="144.7" cy="307.5" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="158.8" cy="302.9" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="173.0" cy="310.4" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="187.1" cy="326.7" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="201.2" cy="338.3" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="215.3" cy="335.4" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="229.5" cy="334.8" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="243.6" cy="306.4" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="257.7" cy="288.4" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="271.8" cy="257.6" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="285.9" cy="228.6" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="300.1" cy="218.2" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="314.2" cy="268.1" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="328.3" cy="279.1" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="342.4" cy="251.8" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="356.5" cy="277.4" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="370.7" cy="297.7" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="384.8" cy="303.5" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="398.9" cy="312.7" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="413.0" cy="326.7" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="427.2" cy="324.3" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="441.3" cy="341.2" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="455.4" cy="364.4" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="469.5" cy="360.3" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="483.6" cy="356.8" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="497.8" cy="348.1" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="511.9" cy="346.4" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="526.0" cy="357.4" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="540.1" cy="358.0" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="554.2" cy="369.0" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="568.4" cy="376.0" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="582.5" cy="373.1" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="596.6" cy="374.8" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="610.7" cy="370.2" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="624.8" cy="375.4" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="639.0" cy="369.6" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="653.1" cy="371.9" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="667.2" cy="375.4" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="681.3" cy="382.3" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="695.5" cy="380.6" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="709.6" cy="381.8" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="723.7" cy="386.4" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="737.8" cy="382.3" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="751.9" cy="377.7" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="766.1" cy="384.1" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="780.2" cy="386.4" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="794.3" cy="385.8" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="808.4" cy="375.4" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="822.5" cy="358.6" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="836.7" cy="348.7" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="850.8" cy="336.5" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="864.9" cy="320.9" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="879.0" cy="321.4" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="893.2" cy="316.8" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="907.3" cy="323.2" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="921.4" cy="329.0" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="935.5" cy="344.1" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="949.6" cy="336.5" r="2.5" fill="var(--color-paper)" stroke="var(--color-field)" stroke-width="1.4"/><circle cx="963.8" cy="342.9" r="3.8" fill="var(--color-field)" stroke="var(--color-field)" stroke-width="1.4"/><text x="961.8" y="362.9" text-anchor="end" fill="var(--color-field)" font-size="11.5" font-weight="700">Latest: 95</text><text x="1014.0" y="36" text-anchor="start" fill="var(--color-mark)" font-size="11" font-weight="700">Live</text><rect x="986.0" y="260.7" width="12" height="77.3" fill="var(--color-mark-soft)" stroke="var(--color-mark)" stroke-width="1.5"/><line x1="985.0" x2="999.0" y1="260.7" y2="260.7" stroke="var(--color-mark)" stroke-width="2.2"/><line x1="985.0" x2="999.0" y1="338.0" y2="338.0" stroke="var(--color-mark)" stroke-width="2.2"/><rect x="987.5" y="302.7" width="9" height="9" fill="var(--color-mark)" stroke="var(--color-paper)" stroke-width="1.5"/><text x="1007.0" y="308.2" fill="var(--color-mark)" font-size="14" font-weight="700">156.6</text><text x="1007.0" y="321.2" fill="var(--color-mark)" font-size="10.2" font-weight="600">visits / 100k inh.</text><text x="1007.0" y="264.7" fill="var(--color-mark-edge)" font-size="11" font-weight="600">237 (upper 80%)</text><text x="1007.0" y="342.0" fill="var(--color-mark-edge)" font-size="11" font-weight="600">104 (lower 80%)</text><line x1="60.0" x2="60.0" y1="398" y2="404" stroke="var(--color-ink)"/><text x="60.0" y="421" text-anchor="middle" fill="var(--color-muted)" font-weight="400" font-size="11">Aug 25</text><line x1="173.0" x2="173.0" y1="398" y2="404" stroke="var(--color-ink)"/><text x="173.0" y="421" text-anchor="middle" fill="var(--color-muted)" font-weight="400" font-size="11">Oct 25</text><line x1="285.9" x2="285.9" y1="398" y2="404" stroke="var(--color-ink)"/><text x="285.9" y="421" text-anchor="middle" fill="var(--color-muted)" font-weight="400" font-size="11">Dec 25</text><line x1="398.9" x2="398.9" y1="398" y2="404" stroke="var(--color-ink)"/><text x="398.9" y="421" text-anchor="middle" fill="var(--color-muted)" font-weight="400" font-size="11">Feb 26</text><line x1="511.9" x2="511.9" y1="398" y2="404" stroke="var(--color-ink)"/><text x="511.9" y="421" text-anchor="middle" fill="var(--color-muted)" font-weight="400" font-size="11">Mar 26</text><line x1="624.8" x2="624.8" y1="398" y2="404" stroke="var(--color-ink)"/><text x="624.8" y="421" text-anchor="middle" fill="var(--color-muted)" font-weight="400" font-size="11">May 26</text><line x1="737.8" x2="737.8" y1="398" y2="404" stroke="var(--color-ink)"/><text x="737.8" y="421" text-anchor="middle" fill="var(--color-muted)" font-weight="400" font-size="11">Jul 26</text><line x1="850.8" x2="850.8" y1="398" y2="404" stroke="var(--color-ink)"/><text x="850.8" y="421" text-anchor="middle" fill="var(--color-muted)" font-weight="400" font-size="11">Sep 26</text><line x1="992.0" x2="992.0" y1="398" y2="404" stroke="var(--color-ink)"/><text x="992.0" y="421" text-anchor="middle" fill="var(--color-mark)" font-weight="700" font-size="11">23 Nov</text><line x1="60" x2="992" y1="398" y2="398" stroke="var(--color-ink)" stroke-width="1.2"/></svg>
+
+        <aside class="chart-takeaway" aria-label="Plain-language summary of the chart">
+          <p><strong>Reading this chart:</strong> Over last winter (shaded left), the model predicted doctor visits two weeks in advance and more than 9 out of 10 actual weekly figures fell inside the red 80% range. Recent autumn weeks have no red line because they are used to prepare today’s forecast, shown by the red bar on the far right after the current unreported week.</p>
+        </aside>
+
+        <dl class="freshness-bar" aria-label="Technical provenance">
+          <div><dt>Latest reported week</dt><dd>2026-W46 (2026-11-09)</dd></div>
+          <div><dt>Unreported gap week</dt><dd>2026-W47 (2026-11-16)</dd></div>
+          <div><dt>Forecast target week</dt><dd>2026-W48 (2026-11-23)</dd></div>
+          <div><dt>Sentinelles release</dt><dd>rs_iqvia / v1795014851</dd></div>
+          <div><dt>Retrieved (UTC)</dt><dd>2026-11-20 09:25:39Z</dd></div>
+          <div><dt>Model archive version</dt><dd>v1.1</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section--well" aria-labelledby="holdout-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="holdout-heading">Accuracy over last winter (2025 to 2026 test season)</h2>
+          <p class="section-note">Mean absolute error (MAE) in doctor visits per 100,000 inhabitants across 51 test weeks (663 regional rows, 13 boundary rows purged). <strong>Lower is better.</strong></p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th class="num">Île-de-France MAE</th>
+                <th class="num">vs Repeat last week</th>
+                <th class="num">All France MAE</th>
+                <th class="num">Rising weeks MAE</th>
+                <th class="num">High weeks (&ge;150) MAE</th>
+                <th class="num">Inside 80% range (IDF / all)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Repeat last week (Persistence)</td><td class="num">29.33</td><td class="num">baseline</td><td class="num">48.42</td><td class="num">53.83</td><td class="num">86.99</td><td class="num">n/a / n/a</td></tr>
+<tr><td>Same week last year (Seasonal naive)</td><td class="num">53.80</td><td class="num">+83.4%</td><td class="num">69.40</td><td class="num">54.41</td><td class="num">121.16</td><td class="num">n/a / n/a</td></tr>
+<tr><td>Linear benchmark (Ridge, alpha 28.0)</td><td class="num">21.89</td><td class="num">-25.4%</td><td class="num">35.44</td><td class="num">38.24</td><td class="num">59.29</td><td class="num">90.2% / 77.2%</td></tr>
+<tr class="highlight"><td>Prespire model (Tiny MLP, alpha 28.3)</td><td class="num">22.06</td><td class="num">-24.8%</td><td class="num">34.12</td><td class="num">34.79</td><td class="num">56.71</td><td class="num">92.2% / 77.7%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="ablation-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="ablation-heading">Why each data source is included (2023 to 2025 validation)</h2>
+          <p class="section-note">Every data source was tested strictly on the 2023 to 2025 validation seasons before touching the 2025 to 2026 test season. Mean absolute error (MAE) in visits per 100,000 inhabitants. <strong>Lower is better.</strong></p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data sources included</th>
+                <th class="num">MLP Île-de-France MAE</th>
+                <th class="num">MLP all France MAE</th>
+                <th class="num">MLP rising weeks MAE</th>
+                <th class="num">Ridge all France MAE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Past GP visits + annual season (core)</td><td class="num">35.79</td><td class="num">48.48</td><td class="num">68.20</td><td class="num">49.08</td></tr>
+<tr><td>Core + local weather</td><td class="num">33.21</td><td class="num">46.49</td><td class="num">64.64</td><td class="num">48.73</td></tr>
+<tr><td>Core + SOS Médecins calls</td><td class="num">33.02</td><td class="num">47.38</td><td class="num">65.97</td><td class="num">47.35</td></tr>
+<tr><td>Core + weather + SOS Médecins</td><td class="num">33.61</td><td class="num">47.43</td><td class="num">65.67</td><td class="num">46.83</td></tr>
+<tr><td>Core + French school holidays</td><td class="num">30.41</td><td class="num">44.65</td><td class="num">60.67</td><td class="num">45.25</td></tr>
+<tr><td>Core + SOS Médecins + holidays</td><td class="num">26.85</td><td class="num">43.57</td><td class="num">57.93</td><td class="num">43.80</td></tr>
+<tr class="highlight"><td>All sources: core + weather + SOS + holidays</td><td class="num">26.08</td><td class="num">42.91</td><td class="num">56.23</td><td class="num">43.41</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Prespire: Sentinelles + IQVIA (IRA), SurSaUD (SOS Médecins), Open-Meteo, French school holiday calendar</span>
+      <span>Static offline build from archived SQLite snapshots</span>
+    </div>
+  </footer>
+</body>
+</html>

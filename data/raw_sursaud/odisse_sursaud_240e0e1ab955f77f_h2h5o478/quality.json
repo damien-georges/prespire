@@ -1,0 +1,142 @@
+[
+  {
+    "dataset_id": "infections-respiratoires-aigues-ira-passages-aux-urgences-et-actes-sos-medecins-region",
+    "indicator": "ira",
+    "geography": "RDD",
+    "units": "coded acts per 100,000 total coded acts (SurSaUD)",
+    "rows": 23868,
+    "skipped_overseas_rows": 9180,
+    "skipped_incomplete_weeks": [],
+    "first_week": "2021-01-04",
+    "last_week": "2026-11-09",
+    "distinct_weeks": 306,
+    "regions": [
+      "11",
+      "24",
+      "27",
+      "28",
+      "32",
+      "44",
+      "52",
+      "53",
+      "75",
+      "76",
+      "84",
+      "93",
+      "94"
+    ],
+    "age_groups": [
+      "00_04",
+      "00_14",
+      "05_14",
+      "15_64",
+      "65p",
+      "all"
+    ],
+    "missing_weeks": {},
+    "missing_sos_rows": 0,
+    "missing_sos_by_region": {},
+    "missing_sau_rows": 0,
+    "missing_hosp_rows": 0,
+    "stale": false
+  },
+  {
+    "dataset_id": "infections-respiratoires-aigues-ira-passages-aux-urgences-et-actes-sos-medecins-france",
+    "indicator": "ira",
+    "geography": "PAY",
+    "units": "coded acts per 100,000 total coded acts (SurSaUD)",
+    "rows": 1836,
+    "skipped_overseas_rows": 0,
+    "skipped_incomplete_weeks": [],
+    "first_week": "2021-01-04",
+    "last_week": "2026-11-09",
+    "distinct_weeks": 306,
+    "regions": [
+      "FR"
+    ],
+    "age_groups": [
+      "00_04",
+      "00_14",
+      "05_14",
+      "15_64",
+      "65p",
+      "all"
+    ],
+    "missing_weeks": {},
+    "missing_sos_rows": 0,
+    "missing_sos_by_region": {},
+    "missing_sau_rows": 0,
+    "missing_hosp_rows": 0,
+    "stale": false
+  },
+  {
+    "dataset_id": "grippe-passages-urgences-et-actes-sos-medecin_reg",
+    "indicator": "grippe",
+    "geography": "RDD",
+    "units": "coded acts per 100,000 total coded acts (SurSaUD)",
+    "rows": 23868,
+    "skipped_overseas_rows": 9180,
+    "skipped_incomplete_weeks": [],
+    "first_week": "2021-01-04",
+    "last_week": "2026-11-09",
+    "distinct_weeks": 306,
+    "regions": [
+      "11",
+      "24",
+      "27",
+      "28",
+      "32",
+      "44",
+      "52",
+      "53",
+      "75",
+      "76",
+      "84",
+      "93",
+      "94"
+    ],
+    "age_groups": [
+      "00_04",
+      "00_14",
+      "05_14",
+      "15_64",
+      "65p",
+      "all"
+    ],
+    "missing_weeks": {},
+    "missing_sos_rows": 0,
+    "missing_sos_by_region": {},
+    "missing_sau_rows": 0,
+    "missing_hosp_rows": 0,
+    "stale": false
+  },
+  {
+    "dataset_id": "grippe-passages-aux-urgences-et-actes-sos-medecins-france",
+    "indicator": "grippe",
+    "geography": "PAY",
+    "units": "coded acts per 100,000 total coded acts (SurSaUD)",
+    "rows": 1836,
+    "skipped_overseas_rows": 0,
+    "skipped_incomplete_weeks": [],
+    "first_week": "2021-01-04",
+    "last_week": "2026-11-09",
+    "distinct_weeks": 306,
+    "regions": [
+      "FR"
+    ],
+    "age_groups": [
+      "00_04",
+      "00_14",
+      "05_14",
+      "15_64",
+      "65p",
+      "all"
+    ],
+    "missing_weeks": {},
+    "missing_sos_rows": 0,
+    "missing_sos_by_region": {},
+    "missing_sau_rows": 0,
+    "missing_hosp_rows": 0,
+    "stale": false
+  }
+]

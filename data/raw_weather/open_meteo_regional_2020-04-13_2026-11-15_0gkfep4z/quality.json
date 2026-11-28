@@ -1,0 +1,23 @@
+{
+  "coverage_start": "2020-04-13",
+  "coverage_end": "2026-11-15",
+  "distinct_weeks": 344,
+  "daily_rows": 31304,
+  "weekly_rows": 4816,
+  "operational_tail_days_by_region": {
+    "11": 0,
+    "24": 0,
+    "27": 0,
+    "28": 0,
+    "32": 0,
+    "44": 0,
+    "52": 0,
+    "53": 0,
+    "75": 0,
+    "76": 0,
+    "84": 0,
+    "93": 0,
+    "94": 0
+  },
+  "incomplete_weeks_by_region": {}
+}
