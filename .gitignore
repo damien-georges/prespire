@@ -3,4 +3,9 @@ resume.txt
 __pycache__/
 docs/
 tests/
-
+data/raw
+data/raw_sursaud
+data/raw_weather
+scripts/__init__.py
+intake/__init__.py
+data/features/*
