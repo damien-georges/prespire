@@ -507,7 +507,7 @@ def run_experiment(
         "forecasts_db": str(forecasts_db),
         "forecasts_inserted": inserted_rows,
         "retrospective_notice": (
-            "Historical Sentinelles data include revisions; backtests below are "
+            "Historical Sentinelles data include revisions, so tests below are "
             "retrospective evaluations on revised data."
         ),
         "active_numeric_features": list(NUMERIC_FEATURES),

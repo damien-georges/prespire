@@ -4,7 +4,7 @@
   "source_release": "rs_iqvia:1795014851",
   "forecasts_db": "/Users/damiengeorges/Projects/Prespire/data/forecasts.sqlite3",
   "forecasts_inserted": 0,
-  "retrospective_notice": "Historical Sentinelles data include revisions; backtests below are retrospective evaluations on revised data.",
+  "retrospective_notice": "Historical Sentinelles data include revisions, so tests below are retrospective evaluations on revised data.",
   "active_numeric_features": [
     "lag0_log1p_inc100",
     "lag1_log1p_inc100",
