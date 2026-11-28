@@ -23,7 +23,7 @@ python3 scripts/run_pipeline.py
 python3 scripts/build_figures.py
 ```
 
-Open [dashboard.html](dashboard.html) directly to inspect the static Île-de-France forecast outlook in an neat little dashboard ! Or you could check it out on [my portfolio](damiengeorges.fr/prespire)
+Open [dashboard.html](dashboard.html) directly to inspect the static Île-de-France forecast outlook in an neat little dashboard ! Or you could check it out on [my portfolio](damiengeorges.fr/prespire).
 
 If you want poll Sentinelles, Odissé SurSaUD (SOS Médecins), and Open-Meteo for new weekly releases before running the pipeline:
 
