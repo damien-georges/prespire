@@ -22,7 +22,7 @@ python3 scripts/run_pipeline.py
 # 2. Regenerate Seaborn error curves (optional)
 python3 scripts/build_figures.py
 
-# 3. Run the unit test suite (37 tests)
+# 3. Run the unit test suite (38 tests)
 python3 -m unittest discover -s tests -v
 ```
 
@@ -85,12 +85,12 @@ All feature keep/drop decisions and hyperparameter optimization were scored stri
 
 | Feature set | Numeric features | Ridge MAE (all) | Ridge MAE (IDF) | Ridge MAE (rising) | Tiny MLP MAE (all) | Tiny MLP MAE (IDF) | Tiny MLP MAE (rising) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `core` | 11 | 49.08 | 37.33 | 65.87 | 48.48 | 35.16 | 66.52 |
-| `core+weather` | 13 | 48.73 | 36.60 | 64.93 | 46.49 | 32.79 | 64.08 |
-| `core+sos` | 14 | 47.35 | 34.99 | 62.83 | 47.38 | 31.11 | 63.36 |
-| `core+weather+sos` | 16 | 46.83 | 34.16 | 61.07 | 47.43 | 30.89 | 63.30 |
-| `core+holidays` | 16 | 45.25 | 30.08 | 60.86 | 44.65 | 28.99 | 60.62 |
-| `core+sos+holidays` | 19 | 43.80 | 27.36 | 56.98 | 43.57 | 26.86 | 59.56 |
+| `core` | 11 | 49.08 | 37.22 | 66.10 | 48.48 | 35.79 | 68.20 |
+| `core+weather` | 13 | 48.73 | 36.46 | 65.18 | 46.49 | 33.21 | 64.64 |
+| `core+sos` | 14 | 47.35 | 34.99 | 62.83 | 47.38 | 33.02 | 65.97 |
+| `core+weather+sos` | 16 | 46.83 | 34.04 | 61.29 | 47.43 | 33.61 | 65.67 |
+| `core+holidays` | 16 | 45.25 | 30.28 | 61.14 | 44.65 | 30.41 | 60.67 |
+| `core+sos+holidays` | 19 | 43.80 | 27.56 | 56.98 | 43.57 | 26.85 | 57.93 |
 | **`core+weather+sos+holidays`** | **21** | **43.41** | **27.10** | **55.91** | **42.91** *(42.81 fine)* | **26.08** | **56.23** |
 
 ### Retrospective holdout benchmark (`season_2025_2026_holdout`, `663` regional rows — `v1.0` vs `v1.1`)

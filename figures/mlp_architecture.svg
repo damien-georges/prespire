@@ -231,7 +231,7 @@
   <path class="flow" d="M 846 246 L 876 246 L 876 314 L 892 314" marker-end="url(#arr-ink)"/>
   <rect class="out-box" x="898" y="274" width="188" height="80"/>
   <text class="sans lbl" x="992" y="298" text-anchor="middle">80% Forecast Range</text>
-  <text class="sans num-med" x="992" y="324" text-anchor="middle">104 &#8211; 237</text>
+  <text class="sans num-med" x="992" y="324" text-anchor="middle">103 &#8211; 237</text>
   <text class="sans lbl-muted" x="992" y="343" text-anchor="middle">From validation errors</text>
 
   <!-- ===================== RESIDUAL SKIP CONNECTION (ANCHOR) ===================== -->

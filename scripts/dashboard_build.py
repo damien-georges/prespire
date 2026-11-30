@@ -338,9 +338,9 @@ def load_dashboard_payload(
         {
             "iso_week": str(iso_wk),
             "week_start": str(wk_start),
-            "inc100": None if inc is None else round(float(inc), 1),
-            "ci_low": None if lo is None else round(float(lo), 1),
-            "ci_high": None if hi is None else round(float(hi), 1),
+            "inc100": None if inc is None else float(inc),
+            "ci_low": None if lo is None else float(lo),
+            "ci_high": None if hi is None else float(hi),
         }
         for iso_wk, wk_start, inc, lo, hi in obs_rows
     ]
@@ -365,9 +365,9 @@ def load_dashboard_payload(
             target_wk, pred, lo, hi = live_row
             live_mlp = {
                 "target_week": str(target_wk),
-                "pred_inc100": round(float(pred), 1),
-                "low80": None if lo is None else round(float(lo), 1),
-                "high80": None if hi is None else round(float(hi), 1),
+                "pred_inc100": float(pred),
+                "low80": None if lo is None else float(lo),
+                "high80": None if hi is None else float(hi),
             }
 
         holdout_rows = conn.execute(
@@ -385,9 +385,9 @@ def load_dashboard_payload(
         ).fetchall()
         for target_wk, pred, lo, hi in holdout_rows:
             holdout_mlp[str(target_wk)] = {
-                "pred": round(float(pred), 1),
-                "low80": None if lo is None else round(float(lo), 1),
-                "high80": None if hi is None else round(float(hi), 1),
+                "pred": float(pred),
+                "low80": None if lo is None else float(lo),
+                "high80": None if hi is None else float(hi),
             }
 
     latest_monday = date.fromisoformat(observations[-1]["week_start"]) if observations else None
@@ -643,7 +643,9 @@ def _render_holdout_rows(payload: dict) -> str:
     metrics = (payload.get("holdout") or {}).get("metrics") or {}
     mlp_cfg = payload["selected_models"]["mlp"]
     ridge_cfg = payload["selected_models"]["ridge"]
-    pers_idf = (metrics.get("persistence") or {}).get("mae_idf")
+    pers_metrics = metrics.get("persistence") or {}
+    pers_idf = pers_metrics.get("mae_idf")
+    pers_all = pers_metrics.get("mae_all")
 
     labels = (
         ("persistence", "Repeat last week (Persistence)"),
@@ -656,10 +658,12 @@ def _render_holdout_rows(payload: dict) -> str:
         m = metrics.get(key)
         if not m:
             continue
-        delta_txt = "baseline"
-        if key != "persistence" and pers_idf:
-            pct = ((m["mae_idf"] - pers_idf) / pers_idf) * 100.0
-            delta_txt = f"{pct:+.1f}%"
+        if key == "persistence":
+            delta_txt = "baseline"
+        else:
+            idf_pct = f"{((m['mae_idf'] - pers_idf) / pers_idf) * 100.0:+.1f}%" if pers_idf and m.get("mae_idf") is not None else "n/a"
+            all_pct = f"{((m['mae_all'] - pers_all) / pers_all) * 100.0:+.1f}%" if pers_all and m.get("mae_all") is not None else "n/a"
+            delta_txt = f"{idf_pct} / {all_pct}"
         cov_idf = f"{m['interval80_coverage_idf'] * 100:.1f}%" if "interval80_coverage_idf" in m else "n/a"
         cov_all = f"{m['interval80_coverage_all'] * 100:.1f}%" if "interval80_coverage_all" in m else "n/a"
         row_cls = ' class="highlight"' if key == "mlp" else ""
@@ -667,8 +671,8 @@ def _render_holdout_rows(payload: dict) -> str:
             f"<tr{row_cls}>"
             f"<td>{html.escape(label)}</td>"
             f'<td class="num">{_fmt(m.get("mae_idf"), 2)}</td>'
-            f'<td class="num">{delta_txt}</td>'
             f'<td class="num">{_fmt(m.get("mae_all"), 2)}</td>'
+            f'<td class="num">{delta_txt}</td>'
             f'<td class="num">{_fmt(m.get("mae_rising"), 2)}</td>'
             f'<td class="num">{_fmt(m.get("mae_high_ge150"), 2)}</td>'
             f'<td class="num">{cov_idf} / {cov_all}</td>'
@@ -722,7 +726,7 @@ def render_html(payload: dict) -> str:
     band_val = f"{_fmt(live.get('low80'), 0)} to {_fmt(live.get('high80'), 0)}" if live else "n/a"
 
     if latest and latest["inc100"] is not None and live.get("pred_inc100") is not None:
-        diff = live["pred_inc100"] - latest["inc100"]
+        diff = round(live["pred_inc100"], 1) - round(latest["inc100"], 1)
         direction = "higher" if diff >= 0 else "lower"
         delta_html = f"<strong>{abs(diff):.1f} {direction}</strong> than week of {html.escape(latest_date)}"
     else:
@@ -858,8 +862,8 @@ def render_html(payload: dict) -> str:
               <tr>
                 <th>Model</th>
                 <th class="num">Île-de-France MAE</th>
-                <th class="num">vs Repeat last week</th>
                 <th class="num">All France MAE</th>
+                <th class="num">vs Repeat last week (IDF / all)</th>
                 <th class="num">Rising weeks MAE</th>
                 <th class="num">High weeks (&ge;150) MAE</th>
                 <th class="num">Inside 80% range (IDF / all)</th>
